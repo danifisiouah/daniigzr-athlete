@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640" role="img" aria-label="Placeholder de fotografía profesional pendiente de sustituir">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F1F3F7"/>
+      <stop offset="100%" stop-color="#E4E8F0"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="640" rx="28" fill="url(#bg)"/>
+  <circle cx="320" cy="256" r="92" fill="#C7CEDC"/>
+  <path d="M150 560c0-108 76-176 170-176s170 68 170 176" fill="#C7CEDC"/>
+  <rect x="0" y="0" width="640" height="640" rx="28" fill="none" stroke="#D3D8E2" stroke-width="2"/>
+</svg>

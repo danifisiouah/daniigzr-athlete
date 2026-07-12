@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   SISTEMA DE COLOR — variables centralizadas (formato HSL, sin "hsl()")
+   Cambia estos valores para modificar la paleta de toda la web, incluido
+   el color de acento. Ver README.md → "Cambiar colores".
+   ============================================================================ */
+:root {
+  --color-background: 0 0% 99%; /* blanco roto */
+  --color-surface: 0 0% 100%; /* blanco puro para tarjetas */
+  --color-foreground: 220 13% 9%; /* texto casi negro */
+  --color-muted: 220 14% 96%; /* gris muy suave para fondos secundarios */
+  --color-muted-foreground: 220 9% 40%; /* gris para texto secundario */
+  --color-border: 220 13% 90%; /* bordes suaves */
+  --color-accent: 227 100% 58%; /* azul eléctrico sobrio */
+  --color-accent-foreground: 0 0% 100%;
+  --color-accent-soft: 227 100% 96%; /* fondo suave del acento */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: hsl(var(--color-background));
+  color: hsl(var(--color-foreground));
+}
+
+/* Estado inicial de los elementos con reveal-on-scroll (ver hooks/useInView.ts) */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Foco visible y consistente para navegación por teclado */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid hsl(var(--color-accent));
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Evita desbordamientos horizontales accidentales en móvil */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
