@@ -42,6 +42,7 @@ export function Navbar() {
   }, [isMenuOpen]);
 
   return (
+    <>
     <header
       className={`sticky top-0 z-40 border-b bg-background/95 backdrop-blur transition-shadow duration-200 ${
         isScrolled ? 'border-border shadow-subtle' : 'border-transparent'
@@ -87,8 +88,9 @@ export function Navbar() {
           <Menu className="h-6 w-6" aria-hidden="true" />
         </button>
       </div>
-
-      <MobileMenu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} links={navLinks} />
     </header>
+
+    <MobileMenu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} links={navLinks} />
+    </>
   );
 }
