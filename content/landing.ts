@@ -18,8 +18,7 @@ export const siteConfig = {
   positioning: 'Entrenador de corredores y fisioterapeuta',
   // EDITAR: sustituir por la URL definitiva una vez desplegada la web.
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://www.daniigzr-athlete.com',
-  // EDITAR: correo de contacto real.
-  contactEmail: 'hola@daniigzr-athlete.com',
+  contactEmail: 'holadaniigzr@gmail.com',
   // Color de acento centralizado también en app/globals.css (--color-accent).
   accentColorHex: '#2954FF',
   locale: 'es_ES',
