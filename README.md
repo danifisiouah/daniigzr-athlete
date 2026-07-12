@@ -145,3 +145,4 @@ public/         Imágenes locales (placeholders) y favicon
 - Revisión legal de las páginas de privacidad, aviso legal y cookies.
 
 Ya resueltos: fotografía profesional de Daniel y enlaces sociales (Instagram, YouTube, newsletter).
+
