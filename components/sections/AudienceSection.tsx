@@ -12,7 +12,7 @@ export function AudienceSection() {
       <div className="mx-auto max-w-content px-5 sm:px-8">
         <SectionHeader id="audiencia-titulo" title={audienceSection.title} />
 
-        <ul className="mt-12 grid gap-3 sm:grid-cols-2">
+        <ul className="mt-12 grid grid-cols-2 gap-3">
           {audienceSection.profiles.map((profile) => (
             <AudienceCard key={profile} text={profile} />
           ))}

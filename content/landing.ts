@@ -105,9 +105,7 @@ export const problemSection = {
   intro:
     'Muchos corredores entrenan con constancia, pero siguen teniendo dudas sobre qué hacer, cuánto correr o cómo combinar todas las piezas.',
   items: [
-    'No sabes si estás entrenando demasiado o demasiado poco.',
     'Encadenas molestias que nunca terminan de desaparecer.',
-    'Sigues planes genéricos que no encajan con tu vida.',
     'No sabes cómo integrar el entrenamiento de fuerza para prevenir lesiones sin descuidar la carrera.',
     'Entrenas mucho, pero no tienes claro si realmente estás progresando.',
     'No entiendes por qué te lesionas ni cómo evitar que se repita.',
@@ -122,14 +120,10 @@ export const problemSection = {
 export const audienceSection = {
   title: 'Un entrenamiento para corredores que quieren entrenar con criterio.',
   profiles: [
-    'Quieres preparar una carrera concreta.',
-    'Buscas mejorar tus marcas.',
-    'Te lesionas o tienes molestias con frecuencia.',
-    'Quieres trabajar la fuerza para prevenir lesiones y rendir más.',
-    'No sabes cómo organizar tus semanas.',
-    'Necesitas adaptar el entrenamiento a tu vida.',
-    'Quieres sentir que alguien supervisa tu proceso.',
-    'Practicas asfalto, trail o ambas modalidades.',
+    'Quieres preparar una carrera concreta y mejorar tus marcas.',
+    'Te lesionas o tienes molestias con frecuencia y quieres trabajar la fuerza para prevenir lesiones y rendir más.',
+    'No sabes cómo organizar tus semanas y necesitas adaptar el entrenamiento a tu vida.',
+    'Practicas asfalto, trail o ambas modalidades, y quieres sentir que alguien supervisa tu proceso.',
   ],
   transparency: {
     title: 'Para quién no está pensado este entrenamiento',
@@ -228,29 +222,19 @@ export const servicesSection = {
       description: 'Cada semana combina fuerza, series, rodajes y descanso, adaptada a tu objetivo, tu disponibilidad y tu evolución.',
     },
     {
-      icon: 'LineChart',
-      title: 'Seguimiento semanal',
-      description: 'Revisaremos cómo has respondido para ajustar el entrenamiento antes de acumular problemas.',
-    },
-    {
       icon: 'Dumbbell',
       title: 'Fuerza para prevenir lesiones',
       description: 'Sesiones de fuerza integradas con la carrera, pensadas para fortalecerte, prevenir lesiones y darte resultados reales.',
     },
     {
-      icon: 'PlaySquare',
-      title: 'Biblioteca de ejercicios',
-      description: 'Tendrás acceso a vídeos explicativos para saber cómo ejecutar correctamente cada ejercicio.',
-    },
-    {
-      icon: 'FileBarChart',
-      title: 'Revisión de progreso',
-      description: 'De forma periódica revisamos tu evolución para entender qué está funcionando y qué conviene ajustar.',
+      icon: 'LineChart',
+      title: 'Seguimiento y revisión continua',
+      description: 'Revisamos periódicamente cómo respondes al entrenamiento para ajustar la carga y entender qué está funcionando, antes de acumular problemas.',
     },
     {
       icon: 'MessageCircle',
-      title: 'Contacto directo',
-      description: 'Podrás comunicar tus sensaciones, dudas o imprevistos para que la planificación no sea algo rígido.',
+      title: 'Recursos y contacto directo',
+      description: 'Vídeos explicativos de cada ejercicio, y contacto directo conmigo para resolver dudas, sensaciones o imprevistos.',
     },
   ],
 };
