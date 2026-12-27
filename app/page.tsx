@@ -8,6 +8,7 @@ import { ComparisonSection } from '@/components/sections/ComparisonSection';
 import { AboutSection } from '@/components/sections/AboutSection';
 import { TestimonialsSection } from '@/components/sections/TestimonialsSection';
 import { FAQSection } from '@/components/sections/FAQSection';
+import { PricingSection } from '@/components/sections/PricingSection';
 import { ApplicationSection } from '@/components/sections/ApplicationSection';
 import { FinalCTA } from '@/components/sections/FinalCTA';
 
@@ -24,6 +25,7 @@ export default function HomePage() {
       <AboutSection />
       <TestimonialsSection />
       <FAQSection />
+      <PricingSection />
       <ApplicationSection />
       <FinalCTA />
     </>

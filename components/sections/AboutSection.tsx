@@ -63,6 +63,11 @@ export function AboutSection() {
                 </li>
               ))}
             </ul>
+
+            <p className="mt-6 text-sm font-medium text-muted-foreground">
+              {aboutSection.method.label}:{' '}
+              <span className="font-semibold text-foreground">{aboutSection.method.steps.join(' → ')}</span>
+            </p>
           </Reveal>
         </div>
       </div>

@@ -12,14 +12,11 @@ type FormState = ApplicationFormData;
 const initialState: FormState = {
   name: '',
   email: '',
-  phone: '',
-  age: '',
-  location: '',
-  runnerType: '',
+  instagram: '',
   mainGoal: '',
+  blocker: '',
   availableDays: '',
-  injuryHistory: '',
-  desiredOutcome: '',
+  plan: '',
   discoverySource: '',
   privacyAccepted: false,
 };
@@ -37,20 +34,10 @@ function validate(values: FormState): FormErrors {
   } else if (!emailPattern.test(values.email.trim())) {
     errors.email = 'Introduce un correo electrónico válido.';
   }
-  if (!values.phone.trim()) errors.phone = 'Indica un número de teléfono.';
-
-  const ageNumber = Number(values.age);
-  if (!values.age.trim()) {
-    errors.age = 'Indica tu edad.';
-  } else if (Number.isNaN(ageNumber) || ageNumber < 10 || ageNumber > 100) {
-    errors.age = 'Introduce una edad válida.';
-  }
-
-  if (!values.location.trim()) errors.location = 'Indica tu ciudad o país.';
-  if (!values.runnerType) errors.runnerType = 'Selecciona una opción.';
-  if (!values.mainGoal.trim()) errors.mainGoal = 'Cuéntanos tu objetivo principal.';
-  if (!values.availableDays.trim()) errors.availableDays = 'Indica tus días disponibles.';
-  if (!values.desiredOutcome.trim()) errors.desiredOutcome = 'Cuéntanos qué te gustaría conseguir.';
+  if (!values.mainGoal.trim()) errors.mainGoal = 'Cuéntame tu objetivo.';
+  if (!values.blocker) errors.blocker = 'Selecciona una opción.';
+  if (!values.availableDays) errors.availableDays = 'Selecciona una opción.';
+  if (!values.plan) errors.plan = 'Selecciona una opción.';
   if (!values.discoverySource) errors.discoverySource = 'Selecciona una opción.';
   if (!values.privacyAccepted) errors.privacyAccepted = 'Debes aceptar la política de privacidad.';
 
@@ -63,13 +50,9 @@ const inputClasses =
 const labelClasses = 'mb-1.5 block text-sm font-medium text-foreground';
 
 /**
- * Sección 11 — Formulario de solicitud.
- *
- * El envío pasa por lib/submit-application.ts, que actualmente NO está
- * conectado a ningún backend (ver comentarios en ese archivo). El estado de
- * éxito que se muestra aquí refleja únicamente que el formulario es válido y
- * la función de envío se ha ejecutado sin errores — no que los datos se
- * hayan guardado en una base de datos real.
+ * Sección 11 — Formulario de solicitud (versión corta, sin datos de salud).
+ * El historial de lesiones, la edad y el teléfono se piden en la evaluación
+ * inicial, después de contratar. El envío pasa por lib/submit-application.ts.
  */
 export function ApplicationForm() {
   const [values, setValues] = useState<FormState>(initialState);
@@ -166,109 +149,31 @@ export function ApplicationForm() {
           )}
         </div>
 
-        <div>
-          <label htmlFor="phone" className={labelClasses}>
-            Número de teléfono
+        <div className="sm:col-span-2">
+          <label htmlFor="instagram" className={labelClasses}>
+            Usuario de Instagram{' '}
+            <span className="font-normal text-muted-foreground">(opcional)</span>
           </label>
           <input
-            id="phone"
-            name="phone"
-            type="tel"
-            autoComplete="tel"
+            id="instagram"
+            name="instagram"
+            type="text"
+            placeholder="@tuusuario"
             className={inputClasses}
-            value={values.phone}
-            onChange={(e) => updateField('phone', e.target.value)}
-            aria-invalid={Boolean(errors.phone)}
-            aria-describedby={errors.phone ? 'phone-error' : undefined}
+            value={values.instagram}
+            onChange={(e) => updateField('instagram', e.target.value)}
           />
-          {errors.phone && (
-            <p id="phone-error" className="mt-1.5 text-xs text-red-600">
-              {errors.phone}
-            </p>
-          )}
-        </div>
-
-        <div>
-          <label htmlFor="age" className={labelClasses}>
-            Edad
-          </label>
-          <input
-            id="age"
-            name="age"
-            type="number"
-            min={10}
-            max={100}
-            className={inputClasses}
-            value={values.age}
-            onChange={(e) => updateField('age', e.target.value)}
-            aria-invalid={Boolean(errors.age)}
-            aria-describedby={errors.age ? 'age-error' : undefined}
-          />
-          {errors.age && (
-            <p id="age-error" className="mt-1.5 text-xs text-red-600">
-              {errors.age}
-            </p>
-          )}
         </div>
 
         <div className="sm:col-span-2">
-          <label htmlFor="location" className={labelClasses}>
-            Ciudad o país
-          </label>
-          <input
-            id="location"
-            name="location"
-            type="text"
-            autoComplete="address-level2"
-            className={inputClasses}
-            value={values.location}
-            onChange={(e) => updateField('location', e.target.value)}
-            aria-invalid={Boolean(errors.location)}
-            aria-describedby={errors.location ? 'location-error' : undefined}
-          />
-          {errors.location && (
-            <p id="location-error" className="mt-1.5 text-xs text-red-600">
-              {errors.location}
-            </p>
-          )}
-        </div>
-
-        <div>
-          <label htmlFor="runnerType" className={labelClasses}>
-            Tipo de corredor
-          </label>
-          <select
-            id="runnerType"
-            name="runnerType"
-            className={inputClasses}
-            value={values.runnerType}
-            onChange={(e) => updateField('runnerType', e.target.value)}
-            aria-invalid={Boolean(errors.runnerType)}
-            aria-describedby={errors.runnerType ? 'runnerType-error' : undefined}
-          >
-            <option value="">Selecciona una opción</option>
-            {applicationFormSection.runnerTypeOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-          {errors.runnerType && (
-            <p id="runnerType-error" className="mt-1.5 text-xs text-red-600">
-              {errors.runnerType}
-            </p>
-          )}
-        </div>
-
-        <div>
           <label htmlFor="mainGoal" className={labelClasses}>
-            Objetivo principal
+            ¿Cuál es tu objetivo?
           </label>
           <input
             id="mainGoal"
             name="mainGoal"
             type="text"
-            placeholder="Ej. terminar mi primera media maratón"
+            placeholder="Ej. volver a correr una media maratón en primavera"
             className={inputClasses}
             value={values.mainGoal}
             onChange={(e) => updateField('mainGoal', e.target.value)}
@@ -283,20 +188,52 @@ export function ApplicationForm() {
         </div>
 
         <div className="sm:col-span-2">
-          <label htmlFor="availableDays" className={labelClasses}>
-            Días disponibles para entrenar
+          <label htmlFor="blocker" className={labelClasses}>
+            ¿Qué te está frenando ahora mismo?
           </label>
-          <input
+          <select
+            id="blocker"
+            name="blocker"
+            className={inputClasses}
+            value={values.blocker}
+            onChange={(e) => updateField('blocker', e.target.value)}
+            aria-invalid={Boolean(errors.blocker)}
+            aria-describedby={errors.blocker ? 'blocker-error' : undefined}
+          >
+            <option value="">Selecciona una opción</option>
+            {applicationFormSection.blockerOptions.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+          {errors.blocker && (
+            <p id="blocker-error" className="mt-1.5 text-xs text-red-600">
+              {errors.blocker}
+            </p>
+          )}
+        </div>
+
+        <div>
+          <label htmlFor="availableDays" className={labelClasses}>
+            ¿Cuántos días puedes entrenar a la semana?
+          </label>
+          <select
             id="availableDays"
             name="availableDays"
-            type="text"
-            placeholder="Ej. lunes, miércoles y sábado por la mañana"
             className={inputClasses}
             value={values.availableDays}
             onChange={(e) => updateField('availableDays', e.target.value)}
             aria-invalid={Boolean(errors.availableDays)}
             aria-describedby={errors.availableDays ? 'availableDays-error' : undefined}
-          />
+          >
+            <option value="">Selecciona una opción</option>
+            {applicationFormSection.daysOptions.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
           {errors.availableDays && (
             <p id="availableDays-error" className="mt-1.5 text-xs text-red-600">
               {errors.availableDays}
@@ -304,45 +241,36 @@ export function ApplicationForm() {
           )}
         </div>
 
-        <div className="sm:col-span-2">
-          <label htmlFor="injuryHistory" className={labelClasses}>
-            Historial breve de lesiones o molestias{' '}
-            <span className="font-normal text-muted-foreground">(opcional)</span>
+        <div>
+          <label htmlFor="plan" className={labelClasses}>
+            ¿Qué plan te interesa?
           </label>
-          <textarea
-            id="injuryHistory"
-            name="injuryHistory"
-            rows={3}
+          <select
+            id="plan"
+            name="plan"
             className={inputClasses}
-            value={values.injuryHistory}
-            onChange={(e) => updateField('injuryHistory', e.target.value)}
-          />
-        </div>
-
-        <div className="sm:col-span-2">
-          <label htmlFor="desiredOutcome" className={labelClasses}>
-            Qué te gustaría conseguir con la asesoría
-          </label>
-          <textarea
-            id="desiredOutcome"
-            name="desiredOutcome"
-            rows={3}
-            className={inputClasses}
-            value={values.desiredOutcome}
-            onChange={(e) => updateField('desiredOutcome', e.target.value)}
-            aria-invalid={Boolean(errors.desiredOutcome)}
-            aria-describedby={errors.desiredOutcome ? 'desiredOutcome-error' : undefined}
-          />
-          {errors.desiredOutcome && (
-            <p id="desiredOutcome-error" className="mt-1.5 text-xs text-red-600">
-              {errors.desiredOutcome}
+            value={values.plan}
+            onChange={(e) => updateField('plan', e.target.value)}
+            aria-invalid={Boolean(errors.plan)}
+            aria-describedby={errors.plan ? 'plan-error' : undefined}
+          >
+            <option value="">Selecciona una opción</option>
+            {applicationFormSection.planOptions.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+          {errors.plan && (
+            <p id="plan-error" className="mt-1.5 text-xs text-red-600">
+              {errors.plan}
             </p>
           )}
         </div>
 
         <div className="sm:col-span-2">
           <label htmlFor="discoverySource" className={labelClasses}>
-            Cómo me has conocido
+            ¿Dónde me has conocido?
           </label>
           <select
             id="discoverySource"

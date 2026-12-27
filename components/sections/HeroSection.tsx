@@ -1,4 +1,5 @@
-import { CalendarCheck, LineChart, ShieldCheck } from 'lucide-react';
+import { ArrowRight, CalendarCheck, LineChart, ShieldCheck } from 'lucide-react';
+import Link from 'next/link';
 import { PrimaryButton } from '@/components/ui/PrimaryButton';
 import { SecondaryButton } from '@/components/ui/SecondaryButton';
 import { HeroTrainingDashboard } from '@/components/sections/HeroTrainingDashboard';
@@ -42,6 +43,30 @@ export function HeroSection() {
               );
             })}
           </ul>
+
+          <div className="mt-10 grid gap-4 sm:grid-cols-2">
+            {hero.entryPaths.map((path) => (
+              <Link
+                key={path.title}
+                href={path.cta.href}
+                className="group flex flex-col rounded-card border border-border bg-surface p-5 shadow-subtle transition-colors hover:border-accent"
+              >
+                <span className="text-base font-semibold text-foreground">{path.title}</span>
+                <span className="mt-2 text-sm leading-relaxed text-muted-foreground">{path.text}</span>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent">
+                  {path.cta.label}
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </div>
+
+          <p className="mt-6 text-sm text-muted-foreground">
+            {hero.guideLink.text}{' '}
+            <a href={hero.guideLink.href} className="font-medium text-foreground underline underline-offset-2">
+              {hero.guideLink.label}
+            </a>
+          </p>
         </div>
 
         <div className="lg:pl-6">

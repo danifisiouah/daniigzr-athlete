@@ -16,14 +16,11 @@
 export interface ApplicationFormData {
   name: string;
   email: string;
-  phone: string;
-  age: string;
-  location: string;
-  runnerType: string;
+  instagram: string;
   mainGoal: string;
+  blocker: string;
   availableDays: string;
-  injuryHistory: string;
-  desiredOutcome: string;
+  plan: string;
   discoverySource: string;
   privacyAccepted: boolean;
 }

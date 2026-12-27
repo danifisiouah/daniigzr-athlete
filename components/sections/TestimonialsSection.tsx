@@ -8,6 +8,8 @@ import { testimonialsSection } from '@/content/landing';
  * testimonialsSection.showMetrics se active con datos reales.
  */
 export function TestimonialsSection() {
+  if (!testimonialsSection.enabled) return null;
+
   return (
     <section aria-labelledby="testimonios-titulo" className="border-t border-border bg-muted/40 py-20 sm:py-28">
       <div className="mx-auto max-w-content px-5 sm:px-8">
