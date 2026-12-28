@@ -27,7 +27,7 @@ export const siteConfig = {
 export const seo = {
   title: 'Entrenamiento online para corredores | daniigzr.athlete',
   description:
-    'Entrenamiento online individualizado para corredores: fuerza para prevenir lesiones y fortalecerte, series y ritmos de carrera, y seguimiento semanal cercano, para corredores de asfalto y trail.',
+    'Entrenamiento online individualizado para corredores, con criterio de fisioterapeuta: fuerza para que tu cuerpo tolere el entrenamiento, series y ritmos de carrera, y seguimiento semanal. Asfalto y trail.',
 };
 
 // ----------------------------------------------------------------------------
@@ -37,6 +37,7 @@ export const navLinks = [
   { label: 'Cómo funciona', href: '/#proceso' },
   { label: 'Qué incluye', href: '/#que-incluye' },
   { label: 'Diferencias', href: '/#diferencias' },
+  { label: 'Precios', href: '/#precios' },
   { label: 'Preguntas frecuentes', href: '/#faq' },
 ];
 
@@ -50,16 +51,35 @@ export const navCta = {
 // ----------------------------------------------------------------------------
 export const hero = {
   eyebrow: 'ENTRENAMIENTO ONLINE PARA CORREDORES',
-  title: 'Deja de improvisar y empieza a entrenar con un plan diseñado para ti.',
+  title: 'Entrena para mejorar como corredor, con criterio de fisio.',
   subtitle:
-    'Trabajamos la fuerza para prevenir lesiones y hacerte un corredor más resistente, sin dejar de lado la preparación específica de carrera —series, ritmos y tiradas—. Planificación individualizada y seguimiento semanal cercano para que rindas más y con más confianza.',
+    'Planificación individual de fuerza y carrera, adaptada a tu semana real y revisada cada semana por un fisioterapeuta que también compite.',
   primaryCta: { label: 'Solicitar una plaza', href: '/#solicitud' },
   secondaryCta: { label: 'Descubrir cómo funciona', href: '/#proceso' },
   indicators: [
-    'Fuerza para prevenir lesiones',
+    'Fuerza con criterio de fisio',
     'Series y ritmos de carrera',
     'Seguimiento semanal cercano',
   ],
+  // Los dos motivos de entrada de la estrategia 2027. Cada bloque lleva al formulario.
+  entryPaths: [
+    {
+      title: 'Vuelve a entrenar con confianza',
+      text: 'Has tenido una lesión o un parón y quieres retomar sin volver a recaer. Planificamos tu vuelta paso a paso.',
+      cta: { label: 'Solicitar una plaza', href: '/#solicitud' },
+    },
+    {
+      title: 'Entrena con estructura',
+      text: 'Corres con constancia pero sin un plan claro. Integramos la fuerza y la carrera para que progreses hacia tu objetivo.',
+      cta: { label: 'Solicitar una plaza', href: '/#solicitud' },
+    },
+  ],
+  // Para quien todavía no quiere contratar: la guía gratuita (llega en el correo de bienvenida).
+  guideLink: {
+    text: '¿Prefieres empezar por tu cuenta?',
+    label: 'Descarga gratis la guía Corredor fuerte: tus primeras 4 semanas',
+    href: 'https://elmapadelcorredor.beehiiv.com/subscribe',
+  },
 };
 
 // Datos de la composición visual del hero (HeroTrainingDashboard).
@@ -106,7 +126,7 @@ export const problemSection = {
     'Muchos corredores entrenan con constancia, pero siguen teniendo dudas sobre qué hacer, cuánto correr o cómo combinar todas las piezas.',
   items: [
     'Encadenas molestias que nunca terminan de desaparecer.',
-    'No sabes cómo integrar el entrenamiento de fuerza para prevenir lesiones sin descuidar la carrera.',
+    'No sabes cómo integrar el entrenamiento de fuerza sin descuidar la carrera.',
     'Entrenas mucho, pero no tienes claro si realmente estás progresando.',
     'No entiendes por qué te lesionas ni cómo evitar que se repita.',
   ],
@@ -121,7 +141,7 @@ export const audienceSection = {
   title: 'Un entrenamiento para corredores que quieren entrenar con criterio.',
   profiles: [
     'Quieres preparar una carrera concreta y mejorar tus marcas.',
-    'Te lesionas o tienes molestias con frecuencia y quieres trabajar la fuerza para prevenir lesiones y rendir más.',
+    'Vienes de una lesión o un parón, o tienes molestias con frecuencia, y quieres volver a entrenar con confianza.',
     'No sabes cómo organizar tus semanas y necesitas adaptar el entrenamiento a tu vida.',
     'Practicas asfalto, trail o ambas modalidades, y quieres sentir que alguien supervisa tu proceso.',
   ],
@@ -147,7 +167,7 @@ export const processSection = {
     {
       number: '02',
       title: 'Videollamada',
-      description: 'Buscamos un horario que te venga bien, adaptándonos a tu disponibilidad. Hablamos sobre tu experiencia, tu forma de entrenar y lo que esperas conseguir.',
+      description: 'Una videollamada de unos 20 minutos en un horario que te venga bien. Hablamos sobre tu experiencia, tu forma de entrenar y lo que esperas conseguir.',
     },
     {
       number: '03',
@@ -223,8 +243,8 @@ export const servicesSection = {
     },
     {
       icon: 'Dumbbell',
-      title: 'Fuerza para prevenir lesiones',
-      description: 'Sesiones de fuerza integradas con la carrera, pensadas para fortalecerte, prevenir lesiones y darte resultados reales.',
+      title: 'Fuerza con criterio de fisio',
+      description: 'Sesiones de fuerza integradas con la carrera, para que tu cuerpo tolere mejor el entrenamiento y reducir el riesgo de lesión.',
     },
     {
       icon: 'LineChart',
@@ -278,10 +298,14 @@ export const aboutSection = {
   paragraphs: [
     'Soy Daniel González, fisioterapeuta, entrenador y corredor.',
     'Mi forma de trabajar nace de unir tres perspectivas: la experiencia de entrenar, el conocimiento del rendimiento y la comprensión de las lesiones.',
-    'Por eso el trabajo de fuerza tiene tanto peso en mis planificaciones: es la base para prevenir lesiones, fortalecerte y rendir mejor corriendo, sin descuidar la preparación específica de carrera (series, ritmos y tiradas) que también marca la diferencia.',
+    'Por eso el trabajo de fuerza tiene tanto peso en mis planificaciones: es la base para que tu cuerpo tolere el entrenamiento, reducir el riesgo de lesión y rendir mejor corriendo, sin descuidar la preparación específica de carrera (series, ritmos y tiradas) que también marca la diferencia.',
     'No busco que completes el plan a cualquier precio. Busco que entiendas el proceso, que puedas mantener la continuidad y que llegues a tus objetivos con confianza.',
   ],
   pillars: ['Rendimiento', 'Continuidad', 'Autonomía'],
+  method: {
+    label: 'Mi método',
+    steps: ['Carga', 'Adaptación', 'Rendimiento'],
+  },
 };
 
 // ----------------------------------------------------------------------------
@@ -331,6 +355,10 @@ const testimonials: TestimonialEntry[] = [
 ];
 
 export const testimonialsSection = {
+  // Sección oculta (enabled: false) porque los testimonios de arriba no son de
+  // atletas reales. Cambiar a true solo cuando se sustituyan por testimonios
+  // reales con permiso de cada atleta.
+  enabled: false,
   eyebrow: 'EXPERIENCIAS REALES',
   title: 'El proceso se entiende mejor a través de quienes ya lo han vivido.',
   testimonials,
@@ -360,7 +388,7 @@ export const faqSection = {
     {
       question: '¿Qué ocurre si aparece una lesión o una molestia?',
       answer:
-        'Revisaremos la situación y adaptaremos la carga. Como fisioterapeuta puedo ayudarte a interpretar el problema y orientar los siguientes pasos, aunque un entrenamiento online no sustituye una valoración médica o presencial cuando sea necesaria.',
+        'La asesoría es entrenamiento, no tratamiento. Si aparece una molestia, revisaremos la situación y adaptaremos la carga. Si un caso necesita valoración o tratamiento presencial, te lo diré y te orientaré hacia el profesional adecuado.',
     },
     {
       question: '¿Puedo empezar aunque nunca haya entrenado fuerza?',
@@ -395,19 +423,63 @@ export const faqSection = {
 };
 
 // ----------------------------------------------------------------------------
+// PRECIOS
+// ----------------------------------------------------------------------------
+// EDITAR: cambia availability.status a 'waitlist' cuando no queden plazas.
+export const pricingSection = {
+  eyebrow: 'PRECIOS',
+  title: 'Elige cómo quieres entrenar.',
+  plans: [
+    {
+      name: 'Fuerza',
+      price: '50 €',
+      period: '/mes',
+      description: 'Planificación individual de fuerza para corredores, adaptada a tus días y a tu material.',
+      features: ['Planificación semanal de fuerza', 'Seguimiento semanal', 'Vídeos de cada ejercicio', 'Contacto directo'],
+    },
+    {
+      name: 'Fuerza + carrera',
+      price: '75 €',
+      period: '/mes',
+      description: 'Tu entrenamiento completo: fuerza, rodajes, series y tiradas, organizado alrededor de tu objetivo.',
+      features: ['Planificación semanal de fuerza y carrera', 'Seguimiento semanal', 'Vídeos de cada ejercicio', 'Contacto directo'],
+      highlighted: true,
+    },
+  ],
+  note: 'Pago mensual, sin permanencia. Empezamos con una videollamada de unos 20 minutos para conocerte.',
+  availability: {
+    status: 'open' as 'open' | 'waitlist',
+    openLabel: 'Plazas abiertas',
+    waitlistLabel: 'Plazas completas: apúntate a la lista de espera con el formulario',
+  },
+  cta: { label: 'Solicitar una plaza', href: '/#solicitud' },
+};
+
+// ----------------------------------------------------------------------------
 // FORMULARIO DE SOLICITUD
 // ----------------------------------------------------------------------------
 export const applicationFormSection = {
   eyebrow: 'PRIMER PASO',
-  title: 'Cuéntame qué quieres conseguir.',
+  title: 'Solicita tu plaza.',
   intro:
-    'Completa esta solicitud inicial. Revisaré tu situación con calma y me pondré en contacto contigo para valorar si este entrenamiento encaja con lo que necesitas.',
+    'Cuéntame un poco sobre ti. Te respondo personalmente en menos de 24 horas para valorar si este entrenamiento encaja con lo que necesitas.',
   submitLabel: 'Enviar solicitud',
   successMessage: 'Solicitud enviada correctamente. Revisaré tu caso y recibirás una respuesta próximamente.',
-  runnerTypeOptions: ['Asfalto', 'Trail / montaña', 'Ambas modalidades', 'Aún no lo tengo claro'],
+  blockerOptions: [
+    'Volver a entrenar tras una lesión o un parón',
+    'Falta de estructura',
+    'Mejorar mi marca o preparar una carrera',
+    'Integrar la fuerza',
+    'Otro',
+  ],
+  daysOptions: ['1–2 días', '3–4 días', '5 o más días'],
+  planOptions: ['Fuerza (50 €/mes)', 'Fuerza + carrera (75 €/mes)', 'Aún no lo sé'],
   discoveryOptions: [
     'Instagram',
     'YouTube',
+    'Facebook',
+    'Newsletter',
+    'Biblioteca de ejercicios',
     'Recomendación de otro corredor',
     'Google / búsqueda',
     'Otro',
